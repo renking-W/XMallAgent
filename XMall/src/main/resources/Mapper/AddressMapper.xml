@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.renking.xmall.Mapper.AddressMapper">
+
+    <insert id="insertAddress">
+        insert into address(user_id,recipient_name,recipient_phone,province,city,district,detail_address,is_default)
+        values(#{userId},#{recipientName},#{recipientPhone},#{province},#{city},#{district},#{detailAddress},#{isDefault})
+    </insert>
+
+    <update id="updateAddressById">
+        update address set recipient_name=#{recipientName},recipient_phone=#{recipientPhone},province=#{province},city=#{city},district=#{district},detail_address=#{detailAddress},is_default=#{isDefault}
+        where id=#{id}
+    </update>
+    <select id="selectAddressListByUserId" resultType="com.renking.xmall.Entity.Dto.AddressDto">
+        select id,user_id,recipient_name,recipient_phone,province,city,district,detail_address,is_default
+        from address
+        where user_id=#{userId}
+    </select>
+    <select id="selectAddressById" resultType="com.renking.xmall.Entity.Dto.AddressDto">
+        select id,user_id,recipient_name,recipient_phone,province,city,district,detail_address,is_default
+        from address
+        where id= #{id}
+    </select>
+
+</mapper>
